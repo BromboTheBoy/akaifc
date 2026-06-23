@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKAI FC — Ungazi's Only Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,900;1,700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Club colours — RED & GREEN primary, gold tertiary */
+  --red:        #C8241F;
+  --red-bright: #E8332D;
+  --red-deep:   #8B1410;
+  --red-glow:   rgba(200,36,31,0.18);
+
+  --green:       #1B4D2E;
+  --green-mid:   #143D23;
+  --green-deep:  #0D2A18;
+  --green-pitch: #0A1F11;
+  --green-bright:#2A7044;
+  --green-light: #3A8A55;
+  --green-stripe:#16422A;
+
+  --gold:        #C9952A;
+  --gold-dim:    #7A5A14;
+
+  --cream:     #F2EDD8;
+  --cream-dim: #C4BAA0;
+  --chalk:     #E8E2CC;
+  --muted:     #6A7060;
+  --ink:       #080E09;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--green-pitch);
+  color: var(--cream);
+  font-family: 'Barlow', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* PITCH STRIPE TEXTURE — subtle alternating green bands */
+.pitch-bg {
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 48px,
+    rgba(255,255,255,0.018) 48px,
+    rgba(255,255,255,0.018) 96px
+  );
+}
+
+/* TYPOGRAPHY */
+.display {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 0.93;
+  text-transform: uppercase;
+}
+.label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--gold);
+}
+
+/* KIT STRIPE DIVIDER — the signature element */
+.kit-stripe {
+  height: 8px;
+  display: flex;
+}
+.kit-stripe-wide   { background: var(--red); flex: 3; }
+.kit-stripe-narrow { background: var(--green-bright); flex: 1; }
+.kit-stripe-mid    { background: var(--cream); flex: 0.4; }
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 56px;
+  background: rgba(8,14,9,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(200,36,31,0.25);
+}
+
+.nav-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--red-bright);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--cream); }
+
+nav ul { list-style: none; display: flex; gap: 2rem; align-items: center; }
+nav ul a {
+  color: var(--cream-dim);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+nav ul a:hover { color: var(--red-bright); }
+
+.nav-cta {
+  background: var(--red) !important;
+  color: #fff !important;
+  padding: 7px 18px;
+  font-weight: 700 !important;
+  font-family: 'Barlow Condensed', sans-serif !important;
+  font-size: 13px !important;
+  letter-spacing: 0.06em !important;
+}
+.nav-cta:hover { background: var(--red-bright) !important; }
+
+/* KIT STRIPE top of page */
+.page-kit-stripe {
+  display: flex;
+  height: 5px;
+  margin-top: 56px;
+}
+.pks-r { background: var(--red); flex: 5; }
+.pks-w { background: var(--chalk); flex: 0.6; }
+.pks-g { background: var(--green-bright); flex: 2; }
+.pks-w2 { background: var(--chalk); flex: 0.6; }
+.pks-r2 { background: var(--red); flex: 5; }
+
+/* NEWS TICKER */
+.ticker {
+  background: var(--red-deep);
+  border-bottom: 2px solid var(--red);
+  padding: 9px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ticker-inner {
+  display: inline-flex;
+  gap: 5rem;
+  animation: ticker 30s linear infinite;
+}
+.ticker span {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--chalk);
+}
+.ticker span strong { color: var(--gold); }
+.ticker-dot { color: var(--red-bright) !important; margin: 0 8px; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* HERO */
+.hero {
+  min-height: calc(100vh - 90px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+  background: var(--green-deep);
+}
+
+/* Diagonal split — left green, right darker green with red tint */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, var(--green-deep) 0%, var(--green-deep) 52%, var(--green-pitch) 52%);
+  z-index: 0;
+}
+
+/* Pitch lines on hero */
+.hero-pitch-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-left {
+  padding: 5rem 3rem 5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 2rem;
+}
+.hero-eyebrow::after {
+  content: '';
+  flex: 1;
+  max-width: 60px;
+  height: 1px;
+  background: var(--red);
+  opacity: 0.6;
+}
+
+.hero-title {
+  font-size: clamp(60px, 7.5vw, 116px);
+  color: var(--cream);
+  margin-bottom: 1.5rem;
+}
+.hero-title em { font-style: italic; color: var(--red-bright); }
+.hero-title strong { color: var(--green-light); }
+
+.hero-subtitle {
+  font-family: 'Crimson Pro', serif;
+  font-size: 19px;
+  color: var(--cream-dim);
+  line-height: 1.65;
+  max-width: 400px;
+  margin-bottom: 2.5rem;
+}
+
+.hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+.btn-primary {
+  background: var(--red);
+  color: #fff;
+  border: none;
+  padding: 14px 28px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn-primary:hover { background: var(--red-bright); transform: translateY(-1px); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid rgba(200,36,31,0.4);
+  padding: 13px 28px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.btn-ghost:hover { border-color: var(--red-bright); color: var(--red-bright); background: rgba(200,36,31,0.06); }
+
+.btn-green {
+  background: var(--green-bright);
+  color: var(--cream);
+  border: none;
+  padding: 14px 28px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn-green:hover { background: var(--green-light); transform: translateY(-1px); }
+
+/* HERO RIGHT — Ranking panel */
+.hero-right {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 2;
+}
+
+/* Giant ghost number behind ranking panel */
+.hero-bg-number {
+  position: absolute;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 280px;
+  line-height: 1;
+  color: rgba(200,36,31,0.07);
+  right: -2rem;
+  bottom: 2rem;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -0.05em;
+}
+
+.ranking-panel { position: relative; z-index: 2; padding: 2rem; width: 100%; max-width: 460px; }
+
+.ranking-card {
+  background: rgba(10,31,17,0.85);
+  border: 1px solid rgba(200,36,31,0.2);
+  padding: 1.75rem;
+  position: relative;
+}
+.ranking-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--red);
+}
+/* green accent strip on left */
+.ranking-card::after {
+  content: '';
+  position: absolute;
+  top: 4px; left: 0; bottom: 0;
+  width: 3px;
+  background: var(--green-bright);
+}
+
+.ranking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+  padding-left: 0.75rem;
+}
+
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red-bright);
+}
+.live-dot {
+  width: 7px; height: 7px;
+  background: var(--red-bright);
+  border-radius: 50%;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.35;transform:scale(0.65)} }
+
+.ranking-rows { display: flex; flex-direction: column; gap: 4px; padding-left: 0.75rem; }
+
+.rank-row {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  background: rgba(27,77,46,0.12);
+  font-size: 13px;
+  opacity: 0.38;
+}
+.rank-row.akai {
+  opacity: 1;
+  background: rgba(200,36,31,0.12);
+  border: 1px solid rgba(200,36,31,0.35);
+  animation: row-pulse 2.8s ease-in-out infinite;
+}
+@keyframes row-pulse {
+  0%,100%{ border-color: rgba(200,36,31,0.35); background: rgba(200,36,31,0.12); }
+  50%{ border-color: rgba(200,36,31,0.6); background: rgba(200,36,31,0.2); }
+}
+
+.rank-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--muted);
+  text-align: center;
+}
+.rank-row.akai .rank-num { color: var(--red-bright); }
+
+.rank-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+}
+.rank-row.akai .rank-name { color: var(--cream); }
+
+.rank-pts {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--muted);
+}
+.rank-row.akai .rank-pts { color: var(--red-bright); }
+
+.ranking-footnote {
+  margin-top: 1rem;
+  padding-left: 0.75rem;
+  font-size: 11px;
+  color: var(--muted);
+  font-family: 'Crimson Pro', serif;
+  font-style: italic;
+}
+
+/* SECTION */
+section { padding: 5.5rem 0; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 2.5rem; }
+
+.section-label { display: flex; align-items: center; gap: 10px; margin-bottom: 1.25rem; }
+.section-label::before { content: ''; width: 20px; height: 2px; background: var(--red); }
+
+.section-title { font-size: clamp(38px, 5vw, 68px); margin-bottom: 1.25rem; color: var(--cream); }
+
+/* KIT-STRIPED SECTION HEADERS */
+.section-stripe-header {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin-bottom: 3rem;
+}
+.ssh-bar {
+  width: 6px;
+  background: var(--red);
+  flex-shrink: 0;
+  margin-right: 1.25rem;
+}
+.ssh-bar-g {
+  width: 3px;
+  background: var(--green-bright);
+  flex-shrink: 0;
+  margin-right: 1.25rem;
+}
+
+/* MANIFESTO */
+.manifesto {
+  background: var(--green-mid);
+  border-top: 1px solid rgba(200,36,31,0.12);
+  border-bottom: 1px solid rgba(200,36,31,0.12);
+}
+
+.manifesto-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.manifesto-text p {
+  font-family: 'Crimson Pro', serif;
+  font-size: 18px;
+  color: var(--cream-dim);
+  line-height: 1.75;
+  margin-bottom: 1.25rem;
+}
+.manifesto-text p strong { color: var(--cream); }
+
+.manifesto-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: rgba(200,36,31,0.15);
+}
+
+.stat-box {
+  background: var(--green-deep);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  position: relative;
+}
+.stat-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--red);
+}
+
+.stat-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 52px;
+  line-height: 1;
+  color: var(--red-bright);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.stat-desc {
+  font-family: 'Crimson Pro', serif;
+  font-size: 14px;
+  color: var(--cream-dim);
+  font-style: italic;
+}
+
+/* HOW IT WORKS */
+.how-section { background: var(--green-pitch); }
+
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin-top: 3rem;
+  border: 1px solid rgba(200,36,31,0.15);
+}
+
+.how-item {
+  padding: 2.5rem 2rem;
+  border-right: 1px solid rgba(200,36,31,0.12);
+  position: relative;
+  overflow: hidden;
+}
+.how-item:last-child { border-right: none; }
+.how-item::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--green-bright);
+}
+.how-item:first-child::before { background: var(--red); }
+.how-item:nth-child(2)::before { background: linear-gradient(90deg, var(--red) 50%, var(--green-bright) 50%); }
+
+.how-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 80px;
+  line-height: 1;
+  color: rgba(200,36,31,0.08);
+  position: absolute;
+  top: 1rem; right: 1rem;
+}
+
+.how-icon { font-size: 26px; margin-bottom: 1.25rem; display: block; }
+
+.how-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 21px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--cream);
+  margin-bottom: 0.75rem;
+}
+
+.how-desc {
+  font-family: 'Crimson Pro', serif;
+  font-size: 16px;
+  color: var(--cream-dim);
+  line-height: 1.65;
+}
+
+/* VOTE SECTION */
+.vote-section {
+  background: var(--green-mid);
+  border-top: 2px solid var(--red);
+}
+
+.vote-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  align-items: start;
+  margin-top: 3rem;
+}
+
+.vote-card {
+  background: var(--green-deep);
+  border: 1px solid rgba(200,36,31,0.18);
+  border-top: 3px solid var(--red);
+  padding: 1.75rem;
+  margin-bottom: 1rem;
+}
+
+.vote-question {
+  font-family: 'Crimson Pro', serif;
+  font-size: 19px;
+  font-style: italic;
+  color: var(--cream);
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+}
+
+.vote-options { display: flex; flex-direction: column; gap: 8px; }
+
+.vote-option {
+  position: relative;
+  background: rgba(27,77,46,0.25);
+  border: 1px solid rgba(200,36,31,0.12);
+  padding: 11px 13px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.vote-option:hover { border-color: rgba(200,36,31,0.45); }
+
+.vote-bar {
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  background: rgba(200,36,31,0.2);
+  pointer-events: none;
+  transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+}
+
+.vote-option-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.vote-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cream);
+}
+.vote-pct {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--red-bright);
+}
+.vote-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 0.85rem;
+  font-family: 'Crimson Pro', serif;
+  font-style: italic;
+}
+
+.vote-locked {
+  opacity: 0.35;
+  filter: blur(2px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.vote-lock-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  background: rgba(10,31,17,0.75);
+  border: 1px solid rgba(200,36,31,0.25);
+}
+.lock-icon { font-size: 32px; margin-bottom: 0.75rem; display: block; }
+.vote-lock-overlay h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cream);
+  margin-bottom: 0.4rem;
+}
+.vote-lock-overlay p {
+  font-family: 'Crimson Pro', serif;
+  font-style: italic;
+  color: var(--cream-dim);
+  font-size: 14px;
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+}
+
+/* MEMBERSHIP TIERS */
+.tiers-section {
+  background: var(--green-pitch);
+  border-top: 2px solid var(--green-bright);
+}
+
+.tiers-intro { max-width: 600px; margin-bottom: 3.5rem; }
+.tiers-intro p {
+  font-family: 'Crimson Pro', serif;
+  font-size: 19px;
+  color: var(--cream-dim);
+  line-height: 1.7;
+  margin-top: 1.25rem;
+}
+
+/* KIT-PATTERN band above tiers */
+.kit-band {
+  display: flex;
+  height: 14px;
+  margin-bottom: 0;
+  overflow: hidden;
+}
+.kb-r { background: var(--red); }
+.kb-w { background: var(--chalk); }
+.kb-g { background: var(--green-bright); }
+
+.tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+
+.tier-card {
+  background: var(--green-deep);
+  border: 1px solid rgba(200,36,31,0.12);
+  border-top: none;
+  padding: 2.5rem 1.75rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.25s;
+}
+.tier-card:hover { background: rgba(27,77,46,0.5); }
+
+/* Top stripe — kit colours per tier */
+.tier-top-stripe {
+  height: 6px;
+  display: flex;
+  position: absolute;
+  top: 0; left: 0; right: 0;
+}
+
+.tier-badge {
+  display: inline-block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  padding: 3px 9px 2px;
+  margin-bottom: 1.25rem;
+  align-self: flex-start;
+}
+
+.tier-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 26px;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--cream);
+  line-height: 1.1;
+  margin-bottom: 0.2rem;
+}
+.tier-sub {
+  font-family: 'Crimson Pro', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.tier-price {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 50px;
+  line-height: 1;
+  margin-bottom: 0.2rem;
+}
+.tier-period {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 1.75rem;
+}
+.tier-divider {
+  height: 1px;
+  background: rgba(200,36,31,0.15);
+  margin-bottom: 1.5rem;
+}
+.tier-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  flex: 1;
+  margin-bottom: 2rem;
+}
+.tier-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 14px;
+  color: var(--cream-dim);
+  line-height: 1.4;
+}
+.tier-feature-bullet {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.tier-cta {
+  display: block;
+  text-align: center;
+  padding: 13px 20px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+/* Tier 1 — Ball Haus */
+.tier-1 .tier-badge { background: rgba(201,149,42,0.15); color: var(--gold); }
+.tier-1 .tier-price { color: var(--cream); }
+.tier-1 .tier-feature-bullet { background: rgba(201,149,42,0.15); color: var(--gold); }
+.tier-1 .tier-feature strong { color: var(--cream); }
+.tier-1 .tier-cta { border: 1px solid rgba(200,36,31,0.4); color: var(--red-bright); background: transparent; }
+.tier-1 .tier-cta:hover { background: rgba(200,36,31,0.1); border-color: var(--red-bright); }
+
+/* Tier 2 — Secretariat — FEATURED */
+.tier-2 {
+  background: var(--green-mid);
+  border-color: rgba(200,36,31,0.3);
+  box-shadow: 0 0 0 1px rgba(200,36,31,0.3);
+}
+.tier-2:hover { background: rgba(27,77,46,0.7); }
+.tier-2 .tier-badge { background: var(--red); color: #fff; }
+.tier-2 .tier-price { color: var(--red-bright); }
+.tier-2 .tier-feature { color: var(--cream); }
+.tier-2 .tier-feature-bullet { background: rgba(200,36,31,0.2); color: var(--red-bright); }
+.tier-2 .tier-feature strong { color: var(--cream); }
+.tier-2 .tier-cta { background: var(--red); color: #fff; }
+.tier-2 .tier-cta:hover { background: var(--red-bright); transform: translateY(-1px); }
+
+/* Tier 3 — Institute Fellowship */
+.tier-3 .tier-badge { background: rgba(42,112,68,0.2); color: var(--green-light); }
+.tier-3 .tier-price { color: var(--green-light); }
+.tier-3 .tier-feature-bullet { background: rgba(42,112,68,0.2); color: var(--green-light); }
+.tier-3 .tier-feature { color: var(--cream-dim); }
+.tier-3 .tier-feature strong { color: var(--cream); }
+.tier-3 .tier-cta { background: var(--green-bright); color: var(--cream); }
+.tier-3 .tier-cta:hover { background: var(--green-light); transform: translateY(-1px); }
+
+/* MOST POPULAR TAG */
+.featured-tag {
+  position: absolute;
+  top: 20px;
+  right: 1.5rem;
+  background: var(--red);
+  color: #fff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 9px 2px;
+}
+
+/* CLUB DNA / INSTITUTE */
+.dna-section {
+  background: var(--green-mid);
+  border-top: 1px solid rgba(42,112,68,0.3);
+}
+.dna-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  margin-top: 3rem;
+}
+.dna-block { margin-bottom: 2.5rem; padding-left: 1.25rem; border-left: 2px solid var(--red); }
+.dna-block:nth-child(even) { border-left-color: var(--green-bright); }
+
+.dna-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 0.4rem;
+}
+.dna-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 21px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--cream);
+  margin-bottom: 0.6rem;
+}
+.dna-text {
+  font-family: 'Crimson Pro', serif;
+  font-size: 17px;
+  color: var(--cream-dim);
+  line-height: 1.7;
+}
+
+.crest-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+.crest { width: 220px; height: 260px; }
+.crest-motto {
+  font-family: 'Crimson Pro', serif;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--cream-dim);
+  text-align: center;
+  max-width: 220px;
+  line-height: 1.55;
+}
+
+/* RESULTS BAR */
+.results-bar {
+  background: var(--green-deep);
+  border-top: 2px solid var(--green-bright);
+  border-bottom: 2px solid var(--green-bright);
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.results-label {
+  flex-shrink: 0;
+  padding: 0 1.25rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green-light);
+  border-right: 1px solid rgba(42,112,68,0.35);
+  margin-right: 1.25rem;
+  white-space: nowrap;
+}
+.results-scroll {
+  display: inline-flex;
+  gap: 2.5rem;
+  animation: ticker 22s linear infinite;
+  white-space: nowrap;
+}
+.result-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+}
+.result-score {
+  font-weight: 700;
+  font-size: 13px;
+  padding: 2px 8px;
+  background: rgba(27,77,46,0.4);
+  border: 1px solid rgba(42,112,68,0.25);
+}
+.result-score.w { color: var(--green-light); border-color: rgba(42,112,68,0.5); }
+.result-score.d { color: var(--gold); border-color: rgba(201,149,42,0.4); }
+.result-score.l { color: var(--red-bright); border-color: rgba(200,36,31,0.4); }
+.result-comp {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+/* FOOTER */
+footer {
+  background: var(--ink);
+  border-top: 6px solid var(--red);
+  padding: 4rem 0 2rem;
+}
+
+/* kit stripe at top of footer */
+.footer-kit {
+  display: flex;
+  height: 4px;
+  margin-bottom: 3rem;
+}
+.fk-r  { background: var(--red); flex: 4; }
+.fk-w  { background: var(--chalk); flex: 0.5; }
+.fk-g  { background: var(--green-bright); flex: 2; }
+.fk-w2 { background: var(--chalk); flex: 0.5; }
+.fk-r2 { background: var(--red); flex: 4; }
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+.footer-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 34px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--red-bright);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+.footer-logo span { color: var(--cream); }
+.footer-tagline {
+  font-family: 'Crimson Pro', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+  display: block;
+}
+.footer-col h5 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green-light);
+  margin-bottom: 1rem;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.footer-col ul a {
+  color: var(--cream-dim);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+.footer-col ul a:hover { color: var(--red-bright); }
+.footer-bottom {
+  border-top: 1px solid rgba(200,36,31,0.12);
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-bottom p { font-size: 12px; color: var(--muted); font-family: 'Crimson Pro', serif; font-style: italic; }
+.footer-nation {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--red-bright);
+}
+
+/* MODAL */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8,14,9,0.92);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--green-deep);
+  border: 1px solid rgba(200,36,31,0.3);
+  border-top: 4px solid var(--red);
+  max-width: 480px;
+  width: 100%;
+  padding: 2.5rem;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-close {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 26px;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.2s;
+}
+.modal-close:hover { color: var(--red-bright); }
+.modal h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 30px;
+  text-transform: uppercase;
+  color: var(--cream);
+  margin-bottom: 0.2rem;
+  line-height: 1.1;
+}
+.modal-tier-label {
+  color: var(--red-bright);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+  display: block;
+}
+.modal form { display: flex; flex-direction: column; gap: 0.85rem; margin-top: 1.5rem; }
+.modal input, .modal select {
+  background: rgba(27,77,46,0.2);
+  border: 1px solid rgba(200,36,31,0.2);
+  color: var(--cream);
+  padding: 12px 14px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 14px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.modal input:focus, .modal select:focus { border-color: var(--red); }
+.modal input::placeholder { color: var(--muted); }
+.modal select option { background: var(--green-deep); }
+.modal input[type="submit"] {
+  background: var(--red);
+  color: #fff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  padding: 14px;
+  transition: background 0.2s;
+}
+.modal input[type="submit"]:hover { background: var(--red-bright); }
+.modal-note {
+  font-size: 12px;
+  color: var(--muted);
+  font-family: 'Crimson Pro', serif;
+  font-style: italic;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+/* SCROLL ANIMS */
+.fade-up { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-right { display: none; }
+  .hero::before { background: var(--green-deep); }
+  .manifesto-grid, .how-grid, .vote-grid, .dna-grid, .footer-grid { grid-template-columns: 1fr; }
+  .how-item { border-right: none; border-bottom: 1px solid rgba(200,36,31,0.12); }
+  .tiers-grid { grid-template-columns: 1fr; }
+  .tier-card { border-top: 3px solid var(--red); }
+  nav ul { display: none; }
+  .hero-left { padding: 3rem 1.5rem; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-inner, .results-scroll { animation: none; }
+  .live-dot, .rank-row.akai { animation: none; }
+}
+</style>
+</head>
+<body class="pitch-bg">
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">AKAI <span>FC</span></a>
+  <ul>
+    <li><a href="#about">The Club</a></li>
+    <li><a href="#vote">Vote</a></li>
+    <li><a href="#membership">Membership</a></li>
+    <li><a href="#institute">The Institute</a></li>
+    <li><a href="#membership" class="nav-cta">Join Now</a></li>
+  </ul>
+</nav>
+
+<!-- KIT STRIPE -->
+<div class="page-kit-stripe" aria-hidden="true">
+  <div class="pks-r"></div>
+  <div class="pks-w"></div>
+  <div class="pks-g"></div>
+  <div class="pks-w2"></div>
+  <div class="pks-r2"></div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker" aria-label="Live updates">
+  <div class="ticker-inner">
+    <span>⚽ UNGAZI: <strong>#204 OF 204</strong> IN THE KUNDIVERSE<span class="ticker-dot">●</span>AKAI FC — THE ONLY CLUB IN UNGAZI, OWNED BY ITS FANS<span class="ticker-dot">●</span>NEXT SECRETARIAT VOTE: MANAGER SELECTION — 3 DAYS<span class="ticker-dot">●</span>BALL HAUS GAZETTE VOL.7 NOW LIVE<span class="ticker-dot">●</span>JOIN THE SECRETARIAT — VOTE ON EVERY DECISION<span class="ticker-dot">●</span>NI YETU SISI SOTE — FOR US ALL ⚽</span>
+    <span>⚽ UNGAZI: <strong>#204 OF 204</strong> IN THE KUNDIVERSE<span class="ticker-dot">●</span>AKAI FC — THE ONLY CLUB IN UNGAZI, OWNED BY ITS FANS<span class="ticker-dot">●</span>NEXT SECRETARIAT VOTE: MANAGER SELECTION — 3 DAYS<span class="ticker-dot">●</span>BALL HAUS GAZETTE VOL.7 NOW LIVE<span class="ticker-dot">●</span>JOIN THE SECRETARIAT — VOTE ON EVERY DECISION<span class="ticker-dot">●</span>NI YETU SISI SOTE — FOR US ALL ⚽</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <!-- SVG pitch lines -->
+  <div class="hero-pitch-lines" aria-hidden="true">
+    <svg width="100%" height="100%" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- Centre circle -->
+      <circle cx="600" cy="350" r="110" fill="none" stroke="rgba(42,112,68,0.12)" stroke-width="1.5"/>
+      <!-- Centre spot -->
+      <circle cx="600" cy="350" r="5" fill="rgba(42,112,68,0.15)"/>
+      <!-- Centre line -->
+      <line x1="600" y1="0" x2="600" y2="700" stroke="rgba(42,112,68,0.1)" stroke-width="1"/>
+      <!-- Penalty box left -->
+      <rect x="0" y="200" width="180" height="300" fill="none" stroke="rgba(42,112,68,0.1)" stroke-width="1.5"/>
+      <!-- Goal box left -->
+      <rect x="0" y="285" width="70" height="130" fill="none" stroke="rgba(42,112,68,0.08)" stroke-width="1"/>
+      <!-- Corner arcs -->
+      <path d="M 0 680 A 24 24 0 0 1 24 700" fill="none" stroke="rgba(42,112,68,0.1)" stroke-width="1"/>
+      <path d="M 1200 680 A 24 24 0 0 0 1176 700" fill="none" stroke="rgba(42,112,68,0.1)" stroke-width="1"/>
+      <path d="M 0 20 A 24 24 0 0 0 24 0" fill="none" stroke="rgba(42,112,68,0.1)" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <div class="hero-left fade-up">
+    <div class="hero-eyebrow">
+      <span class="label">Fan Ownership and Custodianship Concept</span>
+    </div>
+    <h1 class="hero-title display">
+      Ni Yetu<br>Sisi<br><em>Sote</em>
+    </h1>
+    <p style="font-family:'Crimson Pro',serif;font-style:italic;font-size:18px;color:var(--green-light);margin-top:0.6rem;margin-bottom:1.5rem;letter-spacing:0.04em;">For us all</p>
+    <p class="hero-subtitle" style="margin-top:0;margin-bottom:0.6rem;">AKAI FC is the only football club in Ungazi.</p>
+    <p class="hero-subtitle" style="margin-top:0;margin-bottom:0.6rem;">It is entirely owned by its fans.</p>
+    <p class="hero-subtitle" style="margin-top:0;margin-bottom:2rem;">Every decision. Every signing. Every sacking. Yours. Ours.</p>
+    <div class="hero-actions">
+      <a href="#membership" class="btn-primary">Join the Secretariat</a>
+      <a href="#about" class="btn-ghost">Our Story</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-bg-number" aria-hidden="true">204</div>
+    <div class="ranking-panel fade-up" style="transition-delay:0.2s;">
+      <div class="ranking-card">
+        <div class="ranking-header">
+          <div>
+            <p class="label" style="margin-bottom:4px;">Kundiverse Rankings</p>
+            <p style="font-family:'Crimson Pro',serif;font-style:italic;color:var(--muted);font-size:12px;">National Teams — All Editions</p>
+          </div>
+          <div class="live-badge"><div class="live-dot"></div> Live</div>
+        </div>
+        <div class="ranking-rows">
+          <div class="rank-row"><span class="rank-num">197</span><span class="rank-name">🏴 Morvenia</span><span class="rank-pts">142</span></div>
+          <div class="rank-row"><span class="rank-num">198</span><span class="rank-name">🏳️ Talvos</span><span class="rank-pts">118</span></div>
+          <div class="rank-row"><span class="rank-num">199</span><span class="rank-name">🚩 East Prelvaria</span><span class="rank-pts">94</span></div>
+          <div class="rank-row"><span class="rank-num">200</span><span class="rank-name">⛳ Koruth</span><span class="rank-pts">71</span></div>
+          <div class="rank-row"><span class="rank-num">201</span><span class="rank-name">🏴‍☠️ Drune Isles</span><span class="rank-pts">43</span></div>
+          <div class="rank-row"><span class="rank-num">202</span><span class="rank-name">🏳️ Velka</span><span class="rank-pts">28</span></div>
+          <div class="rank-row"><span class="rank-num">203</span><span class="rank-name">⚐ Upper Senvol</span><span class="rank-pts">17</span></div>
+          <div class="rank-row akai"><span class="rank-num">204</span><span class="rank-name">🟢 Ungazi</span><span class="rank-pts">3 pts</span></div>
+        </div>
+        <p class="ranking-footnote">Those 3 points? The Secretariat is still investigating.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECENT RESULTS -->
+<div class="results-bar">
+  <span class="results-label">Results</span>
+  <div style="overflow:hidden;flex:1;">
+    <div class="results-scroll">
+      <div class="result-item"><span>Ungazi</span><span class="result-score l">0–7</span><span>Morvenia</span><span class="result-comp">KQ R1</span></div>
+      <div class="result-item"><span>Talvos</span><span class="result-score l">4–0</span><span>Ungazi</span><span class="result-comp">KQ R1</span></div>
+      <div class="result-item"><span>Ungazi</span><span class="result-score l">1–6</span><span>Koruth</span><span class="result-comp">Friendly</span></div>
+      <div class="result-item"><span>East Prelvaria</span><span class="result-score l">3–0</span><span>Ungazi</span><span class="result-comp">KQ R2</span></div>
+      <div class="result-item"><span>Ungazi</span><span class="result-score d">1–1</span><span>Velka</span><span class="result-comp">Friendly</span></div>
+      <div class="result-item"><span>Upper Senvol</span><span class="result-score w">0–1</span><span>Ungazi</span><span class="result-comp">Friendly</span></div>
+      <div class="result-item"><span>Ungazi</span><span class="result-score l">0–7</span><span>Morvenia</span><span class="result-comp">KQ R1</span></div>
+      <div class="result-item"><span>Talvos</span><span class="result-score l">4–0</span><span>Ungazi</span><span class="result-comp">KQ R1</span></div>
+      <div class="result-item"><span>Ungazi</span><span class="result-score l">1–6</span><span>Koruth</span><span class="result-comp">Friendly</span></div>
+      <div class="result-item"><span>East Prelvaria</span><span class="result-score l">3–0</span><span>Ungazi</span><span class="result-comp">KQ R2</span></div>
+      <div class="result-item"><span>Ungazi</span><span class="result-score d">1–1</span><span>Velka</span><span class="result-comp">Friendly</span></div>
+      <div class="result-item"><span>Upper Senvol</span><span class="result-score w">0–1</span><span>Ungazi</span><span class="result-comp">Friendly</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- KIT STRIPE DIVIDER -->
+<div class="kit-stripe" aria-hidden="true">
+  <div class="kit-stripe-wide"></div>
+  <div class="kit-stripe-mid"></div>
+  <div class="kit-stripe-narrow"></div>
+  <div class="kit-stripe-mid"></div>
+  <div class="kit-stripe-wide"></div>
+</div>
+
+<!-- MANIFESTO -->
+<section class="manifesto" id="about">
+  <div class="container">
+    <div class="manifesto-grid">
+      <div class="fade-up">
+        <div class="section-label"><span class="label">The Manifesto</span></div>
+        <h2 class="section-title display" style="margin-bottom:2rem;">Football<br>Is Not a<br><em style="color:var(--red-bright);">Spectator<br>Sport</em></h2>
+        <p>AKAI FC is not a club you watch. It is a club you <strong>run</strong>. Attached to the <strong>A</strong>lkebulan <strong>K</strong>reativ <strong>A</strong>rts <strong>I</strong>nstitute — a research body committed to redefining African creative and sporting excellence — we believe the club belongs to those willing to show up.</p>
+        <p>You vote on who we sign. You vote on who manages us. You vote on who we sack, who we sell, and which teams we invite to our ground. The Secretariat — that is you — is the engine of this club.</p>
+      </div>
+      <div class="manifesto-stats fade-up" style="transition-delay:0.15s;">
+        <div class="stat-box">
+          <span class="stat-num">204</span>
+          <span class="stat-desc">Ungazi's ranking in the Kundiverse.</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">1</span>
+          <span class="stat-desc">Club in all of Ungazi.</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">100%</span>
+          <span class="stat-desc">Fan-owned and governed.</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" style="font-size:38px;letter-spacing:-0.02em;">2025</span>
+          <span class="stat-desc">Established</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KIT STRIPE -->
+<div class="kit-stripe" aria-hidden="true">
+  <div class="kit-stripe-narrow"></div>
+  <div class="kit-stripe-mid"></div>
+  <div class="kit-stripe-wide"></div>
+  <div class="kit-stripe-mid"></div>
+  <div class="kit-stripe-narrow"></div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <div class="container">
+    <div class="section-label"><span class="label">How It Works</span></div>
+    <h2 class="section-title display fade-up">The Fan<br><em style="color:var(--red-bright);">Is the</em><br>Custodian</h2>
+    <div class="how-grid fade-up">
+      <div class="how-item">
+        <span class="how-num">01</span>
+        <span class="how-icon">🪪</span>
+        <p class="how-title">Claim Your Pass</p>
+        <p class="how-desc">Choose your membership tier. Every tier gives you a voice. Higher tiers give you a vote on the things that actually matter — who manages the team, who plays, who leaves.</p>
+      </div>
+      <div class="how-item">
+        <span class="how-num">02</span>
+        <span class="how-icon">🗳️</span>
+        <p class="how-title">Cast Your Vote</p>
+        <p class="how-desc">Every major club decision goes to a Secretariat vote. Who manages the team. Who we sign. Who we let go. Which clubs we face. The vote is the mechanism. You are the decision-maker.</p>
+      </div>
+      <div class="how-item">
+        <span class="how-num">03</span>
+        <span class="how-icon">📡</span>
+        <p class="how-title">Shape the Research</p>
+        <p class="how-desc">As an Institute member, you influence what AKAI publishes, what creative commissions we fund, and how we document football's relationship with business, culture and community.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE VOTE DEMO -->
+<section class="vote-section" id="vote">
+  <div class="container">
+    <div class="section-label"><span class="label">Secretariat — Live Votes</span></div>
+    <h2 class="section-title display fade-up">The Ballot<br><em style="color:var(--red-bright);">Is Always</em><br>Open</h2>
+    <p class="fade-up" style="font-family:'Crimson Pro',serif;font-size:18px;color:var(--cream-dim);max-width:500px;margin-bottom:0;line-height:1.7;">
+      Secretariat members vote on every active decision affecting the club. Below is a live sample of what's currently on the table.
+    </p>
+    <div class="vote-grid">
+      <div class="fade-up">
+        <p class="label" style="margin-bottom:0.85rem;">Open to All Members</p>
+        <div class="vote-card">
+          <p class="vote-question">"Who should be our next match up?"</p>
+          <div class="vote-options" id="open-vote">
+            <div class="vote-option" onclick="castVote(this,'open-vote')">
+              <div class="vote-bar" style="width:44%;"></div>
+              <div class="vote-option-inner"><span class="vote-label">Morvenia United</span><span class="vote-pct">44%</span></div>
+            </div>
+            <div class="vote-option" onclick="castVote(this,'open-vote')">
+              <div class="vote-bar" style="width:31%;"></div>
+              <div class="vote-option-inner"><span class="vote-label">Koruth FC</span><span class="vote-pct">31%</span></div>
+            </div>
+            <div class="vote-option" onclick="castVote(this,'open-vote')">
+              <div class="vote-bar" style="width:25%;"></div>
+              <div class="vote-option-inner"><span class="vote-label">Drune Isles SC</span><span class="vote-pct">25%</span></div>
+            </div>
+          </div>
+          <p class="vote-meta">🗳️ 2,841 votes cast · Closes in 6 days · Ball Haus Pass required</p>
+        </div>
+        <p class="label" style="margin-bottom:0.85rem;margin-top:1.5rem;">Open to All Members</p>
+        <div class="vote-card">
+          <p class="vote-question">"Commission a research paper on the best grass for Walden Park?"</p>
+          <div class="vote-options" id="research-vote">
+            <div class="vote-option" onclick="castVote(this,'research-vote')">
+              <div class="vote-bar" style="width:78%;"></div>
+              <div class="vote-option-inner"><span class="vote-label">Yes — commission it</span><span class="vote-pct">78%</span></div>
+            </div>
+            <div class="vote-option" onclick="castVote(this,'research-vote')">
+              <div class="vote-bar" style="width:22%;"></div>
+              <div class="vote-option-inner"><span class="vote-label">Not yet</span><span class="vote-pct">22%</span></div>
+            </div>
+          </div>
+          <p class="vote-meta">🗳️ 1,204 votes cast · Closes in 2 days</p>
+        </div>
+      </div>
+
+      <div class="fade-up" style="transition-delay:0.15s;">
+        <p class="label" style="margin-bottom:0.85rem;">Secretariat Pass Required</p>
+        <div style="position:relative;margin-bottom:1rem;">
+          <div class="vote-card vote-locked" aria-hidden="true">
+            <p class="vote-question">"Appoint Head Manager for the Kundiverse Qualifiers?"</p>
+            <div class="vote-options">
+              <div class="vote-option"><div class="vote-bar" style="width:55%;"></div><div class="vote-option-inner"><span class="vote-label">Coach Adeola Mensah</span><span class="vote-pct">55%</span></div></div>
+              <div class="vote-option"><div class="vote-bar" style="width:30%;"></div><div class="vote-option-inner"><span class="vote-label">Coach Nkechi Boateng</span><span class="vote-pct">30%</span></div></div>
+              <div class="vote-option"><div class="vote-bar" style="width:15%;"></div><div class="vote-option-inner"><span class="vote-label">Appoint a committee</span><span class="vote-pct">15%</span></div></div>
+            </div>
+          </div>
+          <div class="vote-lock-overlay">
+            <span class="lock-icon">🔒</span>
+            <h4>Secretariat Members Only</h4>
+            <p>Manager appointments, player signings, and sacking votes belong to Secretariat Pass holders and above.</p>
+            <a href="#membership" class="btn-primary" style="font-size:13px;padding:10px 20px;">Get the Secretariat Pass</a>
+          </div>
+        </div>
+        <p class="label" style="margin-bottom:0.85rem;margin-top:1.5rem;">Institute Fellows Only</p>
+        <div style="position:relative;">
+          <div class="vote-card vote-locked" aria-hidden="true">
+            <p class="vote-question">"Approve the sale of Yusuf Okafor to Talvos FC for 40,000 Kundibucks?"</p>
+            <div class="vote-options">
+              <div class="vote-option"><div class="vote-bar" style="width:60%;"></div><div class="vote-option-inner"><span class="vote-label">Approve the sale</span><span class="vote-pct">60%</span></div></div>
+              <div class="vote-option"><div class="vote-bar" style="width:40%;"></div><div class="vote-option-inner"><span class="vote-label">He stays</span><span class="vote-pct">40%</span></div></div>
+            </div>
+          </div>
+          <div class="vote-lock-overlay">
+            <span class="lock-icon">🏛️</span>
+            <h4>Institute Fellows Only</h4>
+            <p>Player transfer votes, contract negotiations, and club finance decisions belong to our highest-tier members.</p>
+            <a href="#membership" class="btn-green" style="font-size:13px;padding:10px 20px;">Become a Fellow</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP TIERS -->
+<section class="tiers-section" id="membership">
+  <div class="container">
+    <div class="section-label"><span class="label">Membership</span></div>
+    <div class="tiers-intro">
+      <h2 class="section-title display fade-up">Three<br>Ways to<br><em style="color:var(--red-bright);">Own AKAI FC</em></h2>
+      <p class="fade-up">Pick your level of involvement. Every tier is a real stake in the only club in Ungazi.</p>
+    </div>
+
+    <!-- Kit band above tier cards -->
+    <div class="kit-band fade-up" aria-hidden="true" style="margin-bottom:0;">
+      <div class="kb-r" style="flex:3;"></div>
+      <div class="kb-w" style="flex:0.3;"></div>
+      <div class="kb-g" style="flex:1;"></div>
+      <div class="kb-w" style="flex:0.3;"></div>
+      <div class="kb-r" style="flex:3;"></div>
+      <div class="kb-w" style="flex:0.3;"></div>
+      <div class="kb-g" style="flex:1;"></div>
+      <div class="kb-w" style="flex:0.3;"></div>
+      <div class="kb-r" style="flex:3;"></div>
+    </div>
+
+    <div class="tiers-grid fade-up">
+
+      <!-- TIER 1 — Ball Haus Pass -->
+      <div class="tier-card tier-1">
+        <div class="tier-top-stripe">
+          <div style="background:var(--gold);flex:3;"></div>
+          <div style="background:var(--chalk);flex:0.5;"></div>
+          <div style="background:var(--gold-dim);flex:1;"></div>
+        </div>
+        <span class="tier-badge">Entry</span>
+        <p class="tier-name">The Ball Haus Pass</p>
+        <p class="tier-sub">Your first key to the club</p>
+        <p class="tier-price">$5</p>
+        <p class="tier-period">per month · cancel anytime</p>
+        <div class="tier-divider"></div>
+        <ul class="tier-features">
+          <li class="tier-feature"><span class="tier-feature-bullet">↗</span>Ball Haus Gazette — editorial journal on football, culture &amp; AKAI research</li>
+          <li class="tier-feature"><span class="tier-feature-bullet">↗</span>Live event access — virtual match streams, panels &amp; club announcements</li>
+          <li class="tier-feature"><span class="tier-feature-bullet">↗</span>Vote on which publications and creative works the Institute commissions</li>
+          <li class="tier-feature"><span class="tier-feature-bullet">↗</span>Members' forum — the first rung of the Secretariat table</li>
+          <li class="tier-feature"><span class="tier-feature-bullet">↗</span>Monthly digital match programme with Institute editorial</li>
+        </ul>
+        <button class="tier-cta" onclick="openModal('Ball Haus Pass','$5/mo')">Claim Your Pass</button>
+      </div>
+
+      <!-- TIER 2 — Secretariat Pass — FEATURED -->
+      <div class="tier-card tier-2">
+        <span class="featured-tag">Most Popular</span>
+        <div class="tier-top-stripe">
+          <div style="background:var(--red);flex:3;"></div>
+          <div style="background:var(--chalk);flex:0.5;"></div>
+          <div style="background:var(--green-bright);flex:1;"></div>
+          <div style="background:var(--chalk);flex:0.5;"></div>
+          <div style="background:var(--red);flex:3;"></div>
+        </div>
+        <span class="tier-badge">Governance</span>
+        <p class="tier-name">The Secretariat Pass</p>
+        <p class="tier-sub">A seat at the table</p>
+        <p class="tier-price">$18</p>
+        <p class="tier-period">per month · cancel anytime</p>
+        <div class="tier-divider"></div>
+        <ul class="tier-features">
+          <li class="tier-feature"><span class="tier-feature-bullet">↗</span>Everything in the Ball Haus Pass</li>
+          <li class="tier-feature"><span class="tier-feature-bullet">↗</span><strong>Vote on Manager Appointments</strong> — you pick who leads on the pitch</li>
+          <li class="tier-feature"><span class="tier-feature-bullet">↗</span><strong>Vote on Manager Sackings</strong> — and who gets removed when results go south</li>
+          <li class="tier-feature"><span class="tier-feature-bullet">↗</span><strong>Vote on Player Recruitment</strong> — approve shortlists and final signings</li>
+          <li class="tier-feature"><span class="tier-feature-bullet">↗</span><strong>Vote on Friendly Fixtures</strong> — who we invite and who we visit</li>
+          <li class="tier-feature"><span class="tier-feature-bullet">↗</span>Secretariat Council — closed forum where real decisions are debated</li>
+          <li class="tier-feature"><span class="tier-feature-bullet">↗</span>Early editorial access before public release</li>
+          <li class="tier-feature"><span class="tier-feature-bullet">↗</span>Name inscribed in the official Secretariat Registry</li>
+        </ul>
+        <button class="tier-cta" onclick="openModal('Secretariat Pass','$18/mo')">Join the Secretariat</button>
+      </div>
+
+      <!-- TIER 3 — Institute Fellowship -->
+      <div class="tier-card tier-3">
+        <div class="tier-top-stripe">
+          <div style="background:var(--green-bright);flex:3;"></div>
+          <div style="background:var(--chalk);flex:0.5;"></div>
+          <div style="background:var(--red);flex:1;"></div>
+          <div style="background:var(--chalk);flex:0.5;"></div>
+          <div style="background:var(--green-bright);flex:3;"></div>
+        </div>
+        <span class="tier-badge">Full Fellowship</span>
+        <p class="tier-name">The Institute Fellowship</p>
+        <p class="tier-sub">The inner circle</p>
+        <p class="tier-price">$48</p>
+        <p class="tier-period">per month · cancel anytime</p>
+        <div class="tier-divider"></div>
+        <ul class="tier-features">
+          <li class="tier-feature"><span class="tier-feature-bullet">↗</span>Everything in the Secretariat Pass</li>
+          <li class="tier-feature"><span class="tier-feature-bullet">↗</span><strong>Vote on Player Sales &amp; Transfer Fees</strong> — approve every departure</li>
+          <li class="tier-feature"><span class="tier-feature-bullet">↗</span><strong>Vote on Annual Budget Allocation</strong> — how the club spends what it has</li>
+          <li class="tier-feature"><span class="tier-feature-bullet">↗</span><strong>Full AKAI Institute Membership</strong> — access to the research institute proper</li>
+          <li class="tier-feature"><span class="tier-feature-bullet">↗</span>Apply for Creative Residencies — AKAI commissions art, writing, film &amp; music</li>
+          <li class="tier-feature"><span class="tier-feature-bullet">↗</span>Physical match programme — hand-numbered, archival print, posted to your door</li>
+          <li class="tier-feature"><span class="tier-feature-bullet">↗</span>Access to unpublished research drafts and Institute working papers</li>
+          <li class="tier-feature"><span class="tier-feature-bullet">↗</span>Name permanently inscribed in the Club Registry — part of official history</li>
+          <li class="tier-feature"><span class="tier-feature-bullet">↗</span>Priority invitations to live events, residencies &amp; AKAI FC tours</li>
+        </ul>
+        <button class="tier-cta" onclick="openModal('Institute Fellowship','$48/mo')">Become a Fellow</button>
+      </div>
+
+    </div>
+    <p class="fade-up" style="text-align:center;margin-top:1.75rem;font-family:'Crimson Pro',serif;font-style:italic;color:var(--muted);font-size:14px;">
+      All memberships billed monthly, cancelled any time. No hidden fees. No silent investors. This is your club.
+    </p>
+  </div>
+</section>
+
+<!-- KIT STRIPE -->
+<div class="kit-stripe" aria-hidden="true">
+  <div class="kit-stripe-wide"></div>
+  <div class="kit-stripe-mid"></div>
+  <div class="kit-stripe-narrow"></div>
+  <div class="kit-stripe-mid"></div>
+  <div class="kit-stripe-wide"></div>
+</div>
+
+<!-- CLUB DNA / INSTITUTE -->
+<section class="dna-section" id="institute">
+  <div class="container">
+    <div class="section-label"><span class="label">Alkebulan Kreativ Arts Institute</span></div>
+    <div class="dna-grid">
+      <div class="fade-up">
+        <div class="dna-block">
+          <span class="dna-num">Article I</span>
+          <p class="dna-title">The Institute</p>
+          <p class="dna-text">AKAI — Alkebulan Kreativ Arts Institute — is a research and creative body dedicated to reimagining sport and culture from an African philosophical foundation. The football club is our most visible project. It is not our only one.</p>
+        </div>
+        <div class="dna-block">
+          <span class="dna-num">Article II</span>
+          <p class="dna-title">Why Football</p>
+          <p class="dna-text">Football is the continent's most widely spoken language. AKAI FC exists to investigate what happens when a club treats that language seriously — as a subject for research, creative expression, and collective governance. Ungazi is our laboratory.</p>
+        </div>
+        <div class="dna-block">
+          <span class="dna-num">AKAI Weekly</span>
+          <p class="dna-title">The Publication</p>
+          <p class="dna-text">Every week, AKAI publishes a magazine on player development, community engagement, and how football moves as a force in the world beyond the pitch. AKAI Weekly is where the Institute does its work in public.</p>
+        </div>
+      </div>
+
+      <div class="crest-container fade-up" style="transition-delay:0.2s;">
+        <div class="crest">
+          <svg viewBox="0 0 240 280" xmlns="http://www.w3.org/2000/svg">
+            <!-- Shield body — halved red/green -->
+            <path d="M120 10 L218 48 L218 162 Q218 238 120 270 Q22 238 22 162 L22 48 Z" fill="#1B4D2E"/>
+            <path d="M120 10 L218 48 L218 162 Q218 238 120 270 L120 10 Z" fill="#8B1410"/>
+            <!-- Shield border -->
+            <path d="M120 10 L218 48 L218 162 Q218 238 120 270 Q22 238 22 162 L22 48 Z" fill="none" stroke="#C9952A" stroke-width="2.5"/>
+            <!-- Inner border -->
+            <path d="M120 26 L202 60 L202 162 Q202 226 120 254 Q38 226 38 162 L38 60 Z" fill="none" stroke="rgba(201,149,42,0.25)" stroke-width="1"/>
+            <!-- Horizontal band across middle — white -->
+            <rect x="22" y="126" width="196" height="28" fill="rgba(232,226,204,0.08)"/>
+            <!-- AKAI text -->
+            <text x="120" y="106" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="900" font-size="50" fill="#F2EDD8" letter-spacing="-1">AKAI</text>
+            <!-- FC small -->
+            <text x="120" y="146" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700" font-size="24" fill="#C9952A" letter-spacing="7">FC</text>
+            <!-- Divider line -->
+            <line x1="58" y1="160" x2="182" y2="160" stroke="#C9952A" stroke-width="1" opacity="0.6"/>
+            <!-- UNGAZI -->
+            <text x="120" y="186" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="600" font-size="13" fill="#F2EDD8" letter-spacing="4.5">UNGAZI</text>
+            <!-- star row -->
+            <text x="120" y="224" text-anchor="middle" font-family="sans-serif" font-size="10" fill="rgba(201,149,42,0.45)" letter-spacing="12">★ ★ ★</text>
+            <!-- top crown line -->
+            <path d="M82 48 L120 28 L158 48" fill="none" stroke="#C9952A" stroke-width="1.2" opacity="0.5"/>
+          </svg>
+        </div>
+        <p class="crest-motto">"We are not the worst at football. We are the best at something else."</p>
+        <a href="#membership" class="btn-primary" style="margin-top:0.75rem;">Join the Institute</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-kit" aria-hidden="true">
+      <div class="fk-r"></div><div class="fk-w"></div><div class="fk-g"></div><div class="fk-w2"></div><div class="fk-r2"></div>
+    </div>
+    <div class="footer-grid">
+      <div>
+        <span class="footer-logo">AKAI <span>FC</span></span>
+        <span class="footer-tagline">The only club in Ungazi. Owned entirely by you.</span>
+        <p style="font-size:13px;color:var(--muted);font-family:'Crimson Pro',serif;max-width:260px;line-height:1.6;">
+          Alkebulan Kreativ Arts Institute · Ungazi · Kundiverse #204 of 204 · Est. in Obscurity
+        </p>
+      </div>
+      <div class="footer-col">
+        <h5>The Club</h5>
+        <ul>
+          <li><a href="#">Club History</a></li>
+          <li><a href="#">The Secretariat</a></li>
+          <li><a href="#">Current Squad</a></li>
+          <li><a href="#">Match Results</a></li>
+          <li><a href="#">Ungazi FA</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>The Institute</h5>
+        <ul>
+          <li><a href="#">About AKAI</a></li>
+          <li><a href="#">Publications</a></li>
+          <li><a href="#">Residencies</a></li>
+          <li><a href="#">Ball Haus Gazette</a></li>
+          <li><a href="#">Research Archive</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Membership</h5>
+        <ul>
+          <li><a href="#membership">Ball Haus Pass</a></li>
+          <li><a href="#membership">Secretariat Pass</a></li>
+          <li><a href="#membership">Institute Fellowship</a></li>
+          <li><a href="#">Gift a Membership</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 AKAI FC & Alkebulan Kreativ Arts Institute. All decisions belong to the Secretariat.</p>
+      <span class="footer-nation">🔴🟢 Ungazi · #204 in the Kundiverse</span>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">×</button>
+    <p class="label" style="margin-bottom:6px;">Joining</p>
+    <h3 id="modal-tier-name">The Ball Haus Pass</h3>
+    <span class="modal-tier-label" id="modal-tier-price">$5/mo</span>
+    <p style="font-family:'Crimson Pro',serif;color:var(--cream-dim);font-size:16px;line-height:1.6;margin-bottom:0.25rem;">
+      You're about to claim your seat in one of the stranger clubs in the Kundiverse. Enter your details below.
+    </p>
+    <form onsubmit="submitJoin(event)">
+      <input type="text" placeholder="Your name" required>
+      <input type="email" placeholder="Your email address" required>
+      <select required>
+        <option value="" disabled selected>Where are you based?</option>
+        <option>Africa</option>
+        <option>Europe</option>
+        <option>Americas</option>
+        <option>Asia &amp; Oceania</option>
+        <option>Ungazi (fictional)</option>
+      </select>
+      <input type="submit" value="Claim My Membership →">
+    </form>
+    <p class="modal-note">You'll receive a welcome dispatch from the Secretariat within 24 hours. No spam. Ever.</p>
+  </div>
+</div>
+
+<script>
+var voted = {};
+function castVote(el, group) {
+  if (voted[group]) return;
+  voted[group] = true;
+  var container = document.getElementById(group);
+  var opts = container.querySelectorAll('.vote-option');
+  opts.forEach(function(o){ o.style.cursor='default'; });
+  el.style.borderColor = 'var(--red-bright)';
+  el.querySelector('.vote-bar').style.background = 'rgba(200,36,31,0.35)';
+  var bars = container.querySelectorAll('.vote-bar');
+  var total = 0;
+  bars.forEach(function(b){ total += parseInt(b.style.width)||0; });
+  var myBar = el.querySelector('.vote-bar');
+  var myPct = parseInt(myBar.style.width)||0;
+  var newTotal = total + 4;
+  var myNew = myPct + 4;
+  opts.forEach(function(opt){
+    var b = opt.querySelector('.vote-bar');
+    var p = opt.querySelector('.vote-pct');
+    var orig = parseInt(b.style.width)||0;
+    var adj = Math.round((opt===el ? myNew : orig) / newTotal * 100);
+    b.style.width = adj + '%';
+    p.textContent = adj + '%';
+  });
+}
+
+function openModal(tierName, tierPrice) {
+  document.getElementById('modal-tier-name').textContent = tierName;
+  document.getElementById('modal-tier-price').textContent = tierPrice;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('modal-overlay').addEventListener('click', function(e){
+  if (e.target === this) closeModal();
+});
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+function submitJoin(e) {
+  e.preventDefault();
+  document.querySelector('.modal').innerHTML =
+    '<div style="text-align:center;padding:2rem 0;">' +
+    '<div style="font-size:52px;margin-bottom:1rem;">⚽</div>' +
+    '<h3 style="font-family:Barlow Condensed,sans-serif;font-weight:900;font-size:28px;text-transform:uppercase;color:var(--cream);margin-bottom:0.5rem;">Welcome to Ungazi</h3>' +
+    '<p style="font-family:Crimson Pro,serif;font-style:italic;color:var(--cream-dim);font-size:18px;margin-bottom:1.25rem;">Your Secretariat dispatch is on its way.</p>' +
+    '<p style="font-size:13px;color:var(--muted);font-family:Crimson Pro,serif;line-height:1.6;">In the meantime: you are now a co-owner of the worst-ranked club in the Kundiverse. This is not a bad thing.</p>' +
+    '<button onclick="closeModal()" style="margin-top:2rem;background:var(--red);color:#fff;border:none;padding:12px 28px;font-family:Barlow Condensed,sans-serif;font-weight:700;font-size:15px;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;">Close</button>' +
+    '</div>';
+}
+
+var fadeEls = document.querySelectorAll('.fade-up');
+var obs = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, {threshold:0.08, rootMargin:'0px 0px -30px 0px'});
+fadeEls.forEach(function(el){ obs.observe(el); });
+</script>
+
+</body>
+</html>
